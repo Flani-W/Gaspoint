@@ -1,11 +1,11 @@
 const express=require('express')
-const router=express.Router();
+const userRouter=express.Router();
 
-router.get('/',(req,res)=>{
+userRouter.get('/test',(req,res)=>{
     res.status(200).json({message:"east side is responsive"})
 })
 
-router.get('/users',(req,res)=>{
+userRouter.get('/users',(req,res)=>{
     try{
         res.status(200).json([
             { "name": "Ava Thompson", "age": 24 },
@@ -23,3 +23,4 @@ router.get('/users',(req,res)=>{
         res.status(400).json({message:`${err} error occured`})
     }
 })
+module.exports=userRouter
