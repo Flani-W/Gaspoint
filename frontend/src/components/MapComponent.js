@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import axios from 'axios';
-import 'leaflet/dist/leaflet.css';
-
-// FIX MISSING MARKER ICONS
+import React from "react";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+
+// Fix marker icons
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
@@ -16,39 +15,30 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 });
 
-const backendUrl = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000';
-
-const MapComponent = () => {
-  const [shops, setShops] = useState([]);
-
-  useEffect(() => {
-    axios.get(`${backendUrl}/api/shops`)
-      .then(res => {
-        setShops(res.data);
-        
-      })
-      .catch(err => {
-        console.error("Error fetching shops:", err);
-      });
-  }, []);
-
-  const centerPosition = [-1.286389, 36.817223];
-  
+const MapComponent = ({ shops }) => {
+  const centerPosition = [-1.286389, 36.817223]; // Nairobi
 
   return (
-    <MapContainer center={centerPosition} zoom={13} style={{ height: '100vh', width: '100%' }}>
-      
+    <MapContainer
+      center={centerPosition}
+      zoom={13}
+      style={{ height: "100vh", width: "100%" }}
+    >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution="&copy; OpenStreetMap contributors"
       />
 
       {shops.map((shop) => (
-        <Marker 
-          key={shop.id}
+        <Marker
+          key={shop._id}
           position={[shop.latitude, shop.longitude]}
         >
-          <Popup>{shop.name}</Popup>
+          <Popup>
+            <strong>{shop.name}</strong>
+            <br />
+            {shop.description}
+          </Popup>
         </Marker>
       ))}
     </MapContainer>

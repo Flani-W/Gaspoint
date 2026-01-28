@@ -77,6 +77,9 @@ const getShops = (req, res) => {
   res.json(shops);
 };
 
+
+
+
 module.exports = {
   getShops,
 };
